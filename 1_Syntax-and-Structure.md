@@ -95,3 +95,21 @@ goto.- make use of labels. Similar to the scope of variables and blocks/loops. C
 	goto NowhereElseToGo; 
 
 page 84
+
+Classes are reference types(reference on the stack points to the heap); structures are value types(allocated on the stack).
+
+Stack.- quick access. memory space that can be anticipated before runtime. ex.int, double, long (stored ON the stack)
+
+Heap.- slow access. Variable size allocation during execution. ex. We don't know how long the string value will be (stored IN the heap). The reference(sort of pointer) to the string was stored on the stack meanwhile
+
+Classes are initialized to null, structures are initialized to 0
+
+Multidimentional arrays:
+	int[] one; 
+	int[,] two; 
+	int[,,] three;
+
+Jagged arrays = arrays of arrays
+
+PAGE 97
+
