@@ -113,3 +113,36 @@ Jagged arrays = arrays of arrays
 
 PAGE 97
 
+static readonly - used for fields(variables declared outside of the class), evaluated at runtime  
+
+const((constant) implicitly static and evaluated at compile time). Can be a local variable. 
+
+**ref.-** (similar to out but here doesn't have to be initialized)A sort of a pointer that allows to modify variables from another method. Ex. console will write 55. ref has to be used on method call and declaration. 
+
+	static void Main(){ 
+        int i = 22; 
+        AlterInteger(ref i); 
+        Console.WriteLine(i);} 
+	static void AlterInteger(ref int i){ 
+        i = 55;}
+
+same as C, arrays are references(pointers) which can be passed to methods for alteration. no need for ref word unless we want to modify the array declaration itself. 
+
+params.- a way of creating an array, when calling a method
+
+- keep locally used arrays inside of methods. This is opposed to making them static fields
+
+Structs fields have to be defined as public so they can be used outside of the structure
+
+Try, catch, throw and finally is same as Java. Finally always get's executed even if exception is thrown. Finally is useful for when exceptions are handled within methods, one use is to make the finally clause execute clean up code.  
+
+TryParse(in str, out str).-returns false if input not a number 
+
+	struct Date { 
+    	public int year, month, day; 
+	 
+
+Structs are directly store on the stack, Class(structs) are a reference on the stack but stored in the heap
+
+
+PAGE 125
