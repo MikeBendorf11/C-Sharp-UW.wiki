@@ -144,5 +144,10 @@ TryParse(in str, out str).-returns false if input not a number
 
 Structs are directly store on the stack, Class(structs) are a reference on the stack but stored in the heap
 
+Only references(like String or Class) can be initiated to null
 
-PAGE 125
+both instance and static methods can access other instance and static methods and fields, the thing is for what reason and functionality??. As a general rule for now instance access instance and static, and static access static. 
+
+Base class - (similar to Object class in Java)
+
+page 132
