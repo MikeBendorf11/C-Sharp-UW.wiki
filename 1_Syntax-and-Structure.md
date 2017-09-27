@@ -142,17 +142,20 @@ TryParse(in str, out str).-returns false if input not a number
     	public int year, month, day; 
 	 
 
-**Structs.-** are directly store on the stack, fields are always initialized to zero or null
+**Structures.-** Inherited from the ValueType class, they are directly stored on the stack and fields are always initialized to zero or null.
+
+The structure class overrides the Equals methods, so the comparison is done with the actual values instead of the references. This is called bitwise equality test. 
 
 - The new operator initializes all values to zero or null(strings). Fields can not be initialized to something else than these, not even with constructor
 
 - You can always create an array of a structure type because structures always have a parameterless constructor
 
-- Arrays are always references, even if they are located inside structures  user interface objects such as buttons or dialog boxes
+- Arrays are always references, even if they are located inside structures
 
 -Instances of structures require less memory and less overhead than instances of classes, and require much less activity when arrays are  involved
 
-- Used for ex. when working with disk files or 
+- Used for ex. when working with disk files or user interface objects such as buttons or dialog boxes
+
 - do not allow inheritance
 
 **Classes.-** are a reference on the stack but stored in the heap. Fields can be initialized to any value. 
@@ -165,8 +168,10 @@ fields are initialized.
 - Both instance and static methods can access other instance and static methods and fields, the thing is for what reason and functionality??. As a general rule for now instance access instance and static, and static access static. 
 
 Base class - Object same as Java
-Virtual.- Keyword used for allowing other methods to override the current
-Override.- Overriding method has to contain the same keywords(ex. public) and parameters
+Virtual.- Keyword used to allow the current method to be overriden. 
+Override.- Overriding method has to contain the same keywords(ex. public) and parameters. Use the `override` keyword on the overriding method. 
+new.- used for writing the method with a different access(public, private), converting it to virtual, or change return type. Also known as hiding the base member
+base.- used on the child class to be able to access the parent version of a method that has already been overridden 
 
 **Constructors.-** Have the same name as the class and have no return value. 
 - Fields can be initialized outside the constructor
@@ -196,7 +201,7 @@ Constructor initializer:
 > the property static (when used with fields) means each object creates its own copy; or the same copy for every object. When used with methods, it becomes more of an access modifier.
  
 -  A static method cannot refer to an instance field in the same class 
-or structure, and cannot call an instance method
+or structure, and cannot call an instance method. They can create an instance object of the class they belong though. 
 - If nothing is specified then private is the default
 - Read-only can be used on instance fields. It causes that values will only be assigned by using constructors
 - Constants are inherently static
@@ -251,5 +256,154 @@ A constructor with no explicit constructor initializer automatically executes th
 
 Protected.- Allows access to same and child classes
 
-page 161
+> Do C# programmers use more the words base and derived(classes) instead of parent and children???
+> Child classes can use methods from parent classes but not otherwise, unless virtual methods are used. 
+> A parent class will execute a method from the child only if the method has been overridden by the child
 
+Upcasting.- When a parent is assigned a child, casting is implicit. 
+		myDecimal = myDouble = myFloatN
+
+Downcasting.- When a child is assigned a parent, parent casting has to be explicit
+		myFloat = (float)myDouble = (Double)myDecimal  //or (float)Decimal???
+
+- Classes casting is only allowed within a members of the same family
+
+Object Type.- used to return properties, methods and type of an object
+						//used for Object type
+	Type typeObjVariable = anyObj.GetType();
+						//used for classes, structs and others 
+						= typeof(myClass); 
+is.- similar as GetType() but returns true or false only
+			//returns if we can apply foreach to class
+			//IEnumerable interface include the foreach method			
+			obj is IEnumerable 
+
+The declared type of an object is known at compile time but the actual type only known at runtime
+
+			ExtendedDate = new ExtendedDate;
+			//declared	 //actual
+			Object obj   = exdt;
+			
+> An array of obj Musician can include derived(children) objects, each one using the base constructor or adding to it, and they can also override other base methods  
+	
+	class Musician{ 
+	   string strName; 
+
+    	public string Name { 
+        	get { return strName;  }	}
+ 
+	    public Musician(string strName)		{ 
+	        this.strName = strName; 	} 
+		...
+
+	class Violin: Musician { 
+	    int numBrokenStrings; 
+	    public Violin(string strName, int numBrokenStrings): base(strName) 
+	    ...
+
+	class PayTheMusicians { 
+	    static void Main() { 
+ 				Musician[] musicians =  { 
+	                new Musician("Leonard"),               
+                	new Violin("Sydney, 10) 	};
+
+OPERATORS
+- 0perating overloading is much more common in structures than 
+in classes, because structures deal more with numeric types
+- Don't need a new modifier when declaring an operator that‘s already 
+declared in an ancestral class
+- Never declared as virtual
+- op_Subtraction, method in the .NET Framework class library for classes with its own operators (ex. System.Decimal)
+- Might also want to define operator(+,-,<,>,etc) methods as well as Add, Subtract, Multiply and Divide(Standard names) methods; so they can be used by scripting languages. Operator can be defined in terms of the Standard name or otherwise
+
+GetHashCode.- Two objects that are equal according to the Equals 
+method must return the same integer from GetHashCode.
+implicit, explicit Keywords.- Can be used to declare casting and conversion operations.  
+
+partial.- keyword used before declaring a class to allow the class completed among different files. An alternative to inheritance. 
+
+A class can derive from only one other class, but a class (or structure) 
+can implement multiple interfaces, which must be separated by commas.
+
+	class SuperDate: ExtendedDate, IComparable 
+
+EVENTS
+
+	static void Main(){
+		//create instance of delegate then
+		eventGenerator.sendEvents
+		
+		//register the handler/delegate with the event
+		eventGenerator.typeOfEvent += myHandler;
+		//this option calls for method myHandler bellow
+		...
+		//but could also do it using the delegate keyword (anonymous class)
+		eventGenerator.typeOfEvent += delegate{
+		//do something with the generator properties/args
+		} 
+		...
+
+		//stop listening for events
+		eventDelegate.typeOfEvent -= myEventHandler;
+		}
+	
+		static void myHandler/Delegate	(Object sender, eventGenerator args){
+		//do something with the generator properties/args
+		}
+
+FILES STREAMS
+- The Stream class defines four bool properties named CanRead, CanWrite, CanSeek, and CanTimeout. 
+- Use the BeginRead, EndRead, BeginWrite, and EndWrite 
+methods to read or write the stream asynchronously
+
+Filestream.- Used for streams of bytes only. Can be created with different arguments such as FileMode(open,append,truncate), FileAccess(read,write), FileShare(none,read,write)
+
+
+StreamWriter.- text filename, bool append(`true` if you don't want to delete the file), encoding(Default,Unicode,ASCII) and int size;  
+StreamReader.- string filename or Stream, encoding(default encoding), bool detect(will try to detect encoding) and int size
+
+FILES
+
+- Set the directory for the program
+	Environment.CurrentDirectory = "D:\\"; 
+- Set the path for the file. Paths are handled as strings an can be concatenated
+- these classes assist to listing files and folders in a directory. The Static File and Directory classes return arrays of strings when requiring single pieces of information. Meanwhile the Instance DirectoryInfo and FileInfo return arrays of objects when requiring multiple pieces of information)
+
+File has also methods for reading and writing bytes, text or lines with optional encoding arguments
+
+	string[] strLines = File.ReadAllLines(strPathName); 
+	File.WriteAllText(strPathname, strFileText); 
+
+- When calling for DirectoryInfo and unless you want to call the Refresh method to update the Exists variable, then use CreateSubdirectory first. 
+- Bitwise operations are performed to find the Attributes of a DirectoryInfo object
+
+	//Creating a stream to a file with different levels of access
+	 FileStream fstream = fileInfoObj.Open(mode, access, share); 
+ 
+> Creating immutable strings can be much slower when dealing with multiple strings. StringBuilder and StringWriter offer solutions where the string can be manipulated or recreated each time
+
+Generics and Constraints
+When creating a method instead of the regular type sue <T> (Same as java) to be able to specify any type(almost) when calling the method.
+> I mean almost because the operations that the method perform(ex. subtraction) must already be defined
+
+**Constrains.-** Can apply to Generics in order to limit the input types (because of the supported method operations)
+
+	//limit to struct type
+	class Point<T> where T: struct;
+
+	//limit to  class with parameterless constructor
+	class Point<T> where T: class, new() 
+
+	//limit to basic types using an interface (ex. convertible toDouble())
+	//(strings also implement Iconvertible)
+	class Point<T> where T:IConvertible 
+
+	 // Generic Parameterless Constructor will set values to 0 
+	// and references to null
+    public Point() { 
+        X = default(T); 
+        Y = default(T); 
+
+System.Collections.Generic superseded the System.Collections and it comes with generic versions of Queue, Stack, Dictionary, SortedList, and List (which is the generic version of ArrayList) 
+
+page 214
