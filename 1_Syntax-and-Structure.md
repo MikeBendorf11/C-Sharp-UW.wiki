@@ -1,6 +1,4 @@
-#### General Structure
-
-Assembly->dll(s)->namespace(type)->methods->properties
+**General Structure.-** Assembly->dll(s)->namespace(type)->methods->properties
 
 - No need of includes, libraries come with Windows system already
 - Namespaces are enclosing classes
@@ -19,105 +17,88 @@ Assembly->dll(s)->namespace(type)->methods->properties
 		/*Instead of System.Console.W...*/
 		C.WriteLine(...);
 
-**Properties.-** They are either settable, gettable or both, meaning you can assign to or get a value from them
+####LOOPS AND CONDITIONALS
 
-	/*Use instead of \r\n to make the end of line compatible across different platforms*/
-	String myEndOfLine = Environment.NewLine;
+**Conditional switch.-** can use strings as condition(with quotes). can use go to(instead of break) to execute a condition and jump into another. Also called fall through
 
-**Variables** 
+>It is possible to define a variable inside a for loop
 
-	/*Instance method ex.*/
-	string str = myInt.ToString();
+**foreach.-** similar as enhanced for. Works with collections that implement the IEnumerable interface and it cannot be used to initialize the values of the array. 
 
-	/*Static method ex.
-	 *Note int is alias for class System.Int32*/
-	int i = int.Parse(myStr); 
-
-- Static must be prefaced with the name of the class
-- int index = new int(); assigns default index=0 already 
-- all interfaces begin with the capital letter
-- interfaces, enumerations, and delegates ??
-
-As in C or C++
-
-- Chars are defined with single quote
-- No decimals means integer (1/3.0)
-
-Unlike C or C++
-
-- Strings are not terminated with a '\0', so they are just the length of chars and nothing else ??
-- Strings are immutable, cannot change its contents but create a new string literal
-
-.
-
-	//string is an alias for the class System.String
-	string myNewStr = oldStr.toUpper();
-	//int, double are aliases for structures
-
-**Maths and numbers**
-Checked and Unchecked.- Checks or ignores for overflow/underflow number limits
-
-Float belongs to Structure called Single
-
-	0/0 or &-& (and others) = NAN
-	1/-Infinity = 0
-
-Fields PositiveInfinity, NegativeInfinity, and NaN are IEEE patterns. IEEE fields are not even across languages
-
-(%) Remainder Standard is not consistent with IEEE, for that we have the method Math.IEEE Remainder or the formula
-
-	result = dividend – n * divisor
-
-DECIMAL(124bits, more than float and double)
-Used for most applications involving non-integral data types, particu-larly when the calculations involve money. Is an attempt to correct c and c++ traditional deficiency for financial applications.
-
-		// has to include the M
-		decimal x = 55.23m;
-
-Equality operators (==, !=) work with basic string comparison
-
-
-
-Conditional switch.- can use strings as condition(with quotes). can use go to(instead of break) to execute a condition and jump into another. Also called fall through
-
-For loop.- can define variable inside the for loop
-
-foreach.- similar as enhanced for. works with collections that implement the IEnumerable interface. Cannot be used to initialize the values of the array. 
-
-	foreach (string val in myArray)      
-		Console.WriteLine(val);
+			foreach (string val in myArray)      
+				Console.WriteLine(val);
  
-goto.- make use of labels. Similar to the scope of variables and blocks/loops. Can jump out or within the block, but not into a block. Definition must be under current or parent block. 
+**goto.-** make use of labels. Similar to the scope of variables and blocks/loops. Can jump out or within the block, but not into a block. Definition must be under current or parent block. 
 
-	//label definition(jump here). Note colon
-	NowhereElseToGo: 	
-	//goto call
-	goto NowhereElseToGo; 
+			//label definition(jump here). Note colon
+			NowhereElseToGo: 	
+			//goto call
+			goto NowhereElseToGo; 
 
-page 84
 
-Classes are reference types(reference on the stack points to the heap); structures are value types(allocated on the stack).
 
-Stack.- quick access. memory space that can be anticipated before runtime. ex.int, double, long (stored ON the stack)
 
-Heap.- slow access. Variable size allocation during execution. ex. We don't know how long the string value will be (stored IN the heap). The reference(sort of pointer) to the string was stored on the stack meanwhile
+####PRIMITIVE TYPES AND STRINGS
 
-Classes are initialized to null, structures are initialized to 0
+			//int, double are aliases for structures
+			int index = new int(); //assigns default index=0 already
+			1/3.0;			// No decimals means int
 
-Multidimentional arrays:
-	int[] one; 
-	int[,] two; 
-	int[,,] three;
+- The VS Project Properties checked and unchecked can throw exceptions for  overflow and underflow cases during primitive type operations 
 
-Jagged arrays = arrays of arrays
+			checked { 
+    			A += 1000000; 
+		 		B = B * A;  
 
-PAGE 97
+- The Fields PositiveInfinity, NegativeInfinity, and NaN are IEEE patterns. IEEE fields are not even across languages
 
-static readonly - used for fields(variables declared outside of the class), evaluated at runtime  
+			0/0, &-& = NAN // (and others)
+			1/-Infinity = 0
 
-const((constant) implicitly static and evaluated at compile time). Can be a local variable. 
+- (%) Remainder Standard is not consistent with IEEE, for that we have the method Math.IEEE Remainder or the formula
 
-**ref.-** (similar to out but here doesn't have to be initialized)A sort of a pointer that allows to modify value types from another method. Ex. console will write 55. ref has to be used on method call and declaration. 
+		result = dividend – n * divisor;
+
+**Decimal.-** (124bits, more precision than float and double) Used for most applications involving non-integral data types, particularly when the calculations involve money. Is an attempt to correct C and C++ traditional deficiency for financial applications.
+
+			// has to include the m
+			decimal x = 55.23m;
+
+> Chars are defined with single quote	
+
+**Strings.-** They are immutable, cannot change its contents but create a new string literal. Strings are not terminated with a '\0', so they are just the length of chars and nothing else ??
+
+- Equality operators (==, !=) work with basic string comparison
+
+			//string is an alias for the class System.String
+			string myNewStr = oldStr.toUpper();
+
+> Use instead of \r\n to make the end of line compatible across different platforms
+
+			String myEndOfLine = Environment.NewLine;
+
+- Same as C, arrays are references(pointers) which can be passed to methods for alteration. Arrays don't need the ref word [see OOP]()
+
+- Multidimentional arrays:
+
+			int[] one; 
+			int[,] two; 
+			int[,,] three;
+
+- Jagged arrays = arrays of arrays
+
+
+####EXCEPTIONS, REFERENCES
+
+**Exceptions.-** Try, catch, throw and finally is same as Java. Finally always get's executed even if exception is thrown. Finally is useful for when exceptions are handled within methods, one use is to make the finally clause execute clean up code.  
+
+TryParse(in str, out str).-returns false if input not a number 
+
+	struct Date { 
+    	public int year, month, day; 
+
+**ref.-** A sort of a pointer that allows to modify value types from another method. (similar to out but pointed variable doesn't have to be initialized)
+Ex. console will write 55. ref has to be used on method call and declaration. 
 
 	static void Main(){ 
         int i = 22; 
@@ -126,52 +107,66 @@ const((constant) implicitly static and evaluated at compile time). Can be a loca
 	static void AlterInteger(ref int i){ 
         i = 55;}
 
-same as C, arrays are references(pointers) which can be passed to methods for alteration. no need for ref word unless we want to modify the array declaration itself. 
+>ref is not needed for Strings
 
-params.- a way of creating an array, when calling a method
+**params.-** a way of creating an array, when calling a method
 
-- keep locally used arrays inside of methods. This is opposed to making them static fields
+			//this method
+ 			static int AddUpArray(params int[] arr) 
+			//will be able to take something like this
+			AddUpArray(22, 33, 55, 100, 10, 2)
+		
+> Keep locally used arrays inside of methods. Don't make them static fields
+			/*Instance method ex.*/
+			string str = myInt.ToString();
 
-Structs fields have to be defined as public so they can be used outside of the structure
+			/*Static method ex.
+	 		*Note int is alias for class System.Int32*/
+			int i = int.Parse(myStr); 
 
-Try, catch, throw and finally is same as Java. Finally always get's executed even if exception is thrown. Finally is useful for when exceptions are handled within methods, one use is to make the finally clause execute clean up code.  
+###OOP
+- Static must be prefaced with the name of the class
 
-TryParse(in str, out str).-returns false if input not a number 
+- static readonly - used for fields(variables declared outside of the class), evaluated at runtime  
 
-	struct Date { 
-    	public int year, month, day; 
+- const((constant) implicitly static and evaluated at compile time). Can be a local variable. 
+
+- Both instance and static methods can access other instance and static methods and fields, the thing is for what reason and functionality??. As a general rule for now instance access instance and static, and static access static. 
+
+**Stack.-** Quick access. memory space that can be anticipated before runtime. ex.int, double, long (stored ON the stack)
+
+**Heap.-** Slow access. Variable size allocation during execution. ex. We don't know how long the string value will be stored ***IN*** the heap. The reference(sort of pointer) to the string was stored ***ON*** the stack meanwhile
 	 
 
-**Structures.-** Inherited from the ValueType class, they are directly stored on the stack and fields are always initialized to zero or null.
+**Structures.-** Inherited from the `ValueType` class, they are directly stored on the stack and fields are always initialized to zero or null. They are used for ex. when working with disk files or user interface objects such as buttons or dialog boxes
 
-The structure class overrides the Equals methods, so the comparison is done with the actual values instead of the references. This is called bitwise equality test. 
+- The structure class overrides the `Equals` methods, so the comparison is done with the actual values instead of the references. This is called *bitwise* equality test
 
-- The new operator initializes all values to zero or null(strings). Fields can not be initialized to something else than these, not even with constructor
+- The `new` operator initializes all values to zero or null(strings). Fields can not be initialized to something else than these, not even with constructor
 
 - You can always create an array of a structure type because structures always have a parameterless constructor
 
 - Arrays are always references, even if they are located inside structures
 
--Instances of structures require less memory and less overhead than instances of classes, and require much less activity when arrays are  involved
-
-- Used for ex. when working with disk files or user interface objects such as buttons or dialog boxes
+- Instances of structures require less memory and less overhead than instances of classes, and require much less activity when arrays are involved
 
 - do not allow inheritance
 
-**Classes.-** are a reference on the stack but stored in the heap. Fields can be initialized to any value. 
+**Classes.-** are a reference on the stack but stored in the heap. Fields can be initialized to any value. The Base class is Object (same as Java)
 
-- the new operator, is required to create a new instance. Creates a reference on the stack and allocates space on the heap
+- the `new` operator, is required to create a new instance. It creates a reference on the stack and allocates space on the heap
 
-- Arrays based on classes are initialized to null and must be created with another new expression. Only then is memory allocated for each element and the 
+- Arrays based on classes are initialized to `null` and must be created with the `new` expression. Only then is memory allocated for each element and the 
 fields are initialized. 
 
-- Both instance and static methods can access other instance and static methods and fields, the thing is for what reason and functionality??. As a general rule for now instance access instance and static, and static access static. 
 
-Base class - Object same as Java
-Virtual.- Keyword used to allow the current method to be overriden. 
-Override.- Overriding method has to contain the same keywords(ex. public) and parameters. Use the `override` keyword on the overriding method. 
-new.- used for writing the method with a different access(public, private), converting it to virtual, or change return type. Also known as hiding the base member
-base.- used on the child class to be able to access the parent version of a method that has already been overridden 
+**Virtual.-** Keyword used to allow the current method to be overriden
+ 
+**Override.-** Overriding method has to contain the same keywords(ex. public) and parameters. Use the `override` keyword on the overriding method. 
+
+**new.-** used for writing the method with a different access(public, private), converting it to virtual, or change return type. Also known as hiding the base member
+
+**base.-** used on the child class to be able to access the parent version of a method that has already been overridden 
 
 **Constructors.-** Have the same name as the class and have no return value. 
 - Fields can be initialized outside the constructor
@@ -189,8 +184,8 @@ Constructor initializer:
 	//date(year,monthday) will be called first
 	public Date(int year) : this(year, 1, 1)
  
-== equality operator
-.Equals(myClassObj) //equals method
+			==			// equality operator
+			a.Equals(myClassObj); //equals method
 
 - Methods can change fields of classes(reference types) but not fields of structures(value types). 
 - When sent to the method, the copy of the value type is called bitwise copy
@@ -325,6 +320,8 @@ partial.- keyword used before declaring a class to allow the class completed amo
 A class can derive from only one other class, but a class (or structure) 
 can implement multiple interfaces, which must be separated by commas.
 
+- all interfaces begin with the capital letter
+
 	class SuperDate: ExtendedDate, IComparable 
 
 EVENTS
@@ -406,4 +403,21 @@ When creating a method instead of the regular type sue <T> (Same as java) to be 
 
 System.Collections.Generic superseded the System.Collections and it comes with generic versions of Queue, Stack, Dictionary, SortedList, and List (which is the generic version of ArrayList) 
 
+Nullable.- a value type that is associated with a bool to indicates whether the value is present or not.  
+
+A class can have a few fields among those an integer to which this 3 states can apply:
+		initialized int = anynumber; 	//1
+		notInitialized = 0;				//2
+		// notPresent = not applicable = nullable(null)	//3
+
+Null is not normally applicable to primitive data types(value types) such as int and boolean, but for ex. IsChecked property of the CheckBox control can be true, false, or null.
+
+	//being DateTime a Structure this is valid anyways
+	Nullable<DateTime> ndt = null; // or sintax DateTime? ndt;
+	
+	//needsexplicit casting when assigning bool b = (bool)nb
+	if((bool)nullableBool){			
+
+	//assign default date if null
+	DateTime dt = ndt ?? new DateTime(2007, 1, 1); 
 page 214
