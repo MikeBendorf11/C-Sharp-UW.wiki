@@ -232,17 +232,16 @@ INHERITANCE
 
 		class ExtendedDate: Date 
 
-- Multiple inheritance is not supported
+- Multiple inheritance is not supported. Can only inherit from one class at a time
 - Contains all the non private methods, properties and fields
-- Child classes can use methods from a parent class but not otherwise, unless  the child declares them as `virtual`  
+- Child classes can use methods from a parent class but not otherwise, unless the child declares them as `virtual`  
 
 Constructors are not inherited unless a `constructor initializer` is used. Similar to `super` in java
 		
 		//Will call a method from base class with same params
- 		public ExtendedDate(int year, int month, int day) : 
-                 base(year, month, day) 
+ 		public ExtendedDate(int year, int month, int day) : base(year, month, day) 
 
-A constructor with no explicit [`constructor initializer`]() automatically executes the parameterless constructor of the base class. If `constructor initializers` are used (using either words `base` or `this`) then the parameterless is overrode
+A constructor with no explicit [`constructor initializer`]() automatically executes the parameterless constructor of the base class. If `constructor initializers` are used (using either words `base` or `this`) then the parameterless will be overridden 
 
 > Do C# programmers use more the words base and derived(classes) instead of parent and children???
 
@@ -254,6 +253,7 @@ A constructor with no explicit [`constructor initializer`]() automatically execu
 			myFloat = (float)myDouble = (Double)myDecimal  //or (float)Decimal???
 
 - Casting classes is only allowed within members of the same family
+
 
 **Type.-** used to return properties, methods and type of an object
 
@@ -299,7 +299,7 @@ The declared type of an object is known at compile time but the actual type only
                 	new Violin("Sydney, 10) 	};
 
 OPERATORS
-- 0perating overloading is much more common in structures than 
+- 0perator overloading is much more common in structures than 
 in classes, because structures deal more with numeric types
 - Don't need a new modifier when declaring an operator that‘s already 
 declared in an ancestral class
