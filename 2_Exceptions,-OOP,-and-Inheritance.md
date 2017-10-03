@@ -1,0 +1,216 @@
+
+####EXCEPTIONS, REFERENCES
+
+**Exceptions.-** Try, catch, throw and finally is same as Java. Finally always get's executed even if exception is thrown. Finally is useful for when exceptions are handled within methods, one use is to make the finally clause execute clean up code.  
+
+TryParse(in str, out str).-returns false if input not a number 
+
+	struct Date { 
+    	public int year, month, day; 
+
+**ref.-** A sort of a pointer that allows to modify value types from another method. (similar to out but pointed variable doesn't have to be initialized)
+Ex. console will write 55. ref has to be used on method call and declaration. 
+
+	static void Main(){ 
+        int i = 22; 
+        AlterInteger(ref i); 
+        Console.WriteLine(i);} 
+	static void AlterInteger(ref int i){ 
+        i = 55;}
+
+>ref is not needed for Strings
+
+**params.-** a way of creating an array, when calling a method
+
+			//this method
+ 			static int AddUpArray(params int[] arr) 
+			//will be able to take something like this
+			AddUpArray(22, 33, 55, 100, 10, 2)
+		
+> Keep locally used arrays inside of methods. Don't make them static fields
+			/*Instance method ex.*/
+			string str = myInt.ToString();
+
+			/*Static method ex.
+	 		*Note int is alias for class System.Int32*/
+			int i = int.Parse(myStr); 
+
+###OOP
+
+**Stack.-** Quick access. memory space that can be anticipated before runtime. ex.int, double, long (stored ON the stack)
+
+**Heap.-** Slow access. Variable size allocation during execution. ex. We don't know how long the string value will be stored ***IN*** the heap. The reference(sort of pointer) to the string was stored ***ON*** the stack meanwhile
+	 
+
+**Structures.-** Inherited from the `ValueType` class, they are directly stored on the stack and fields are always initialized to zero or null. They are used for ex. when working with disk files or user interface objects such as buttons or dialog boxes
+
+- The structure class overrides the `Equals` methods, so the comparison is done with the actual values instead of the references. This is called *bitwise* equality test
+
+- The `new` operator initializes all values to zero or null(strings). Fields can not be initialized to something else than these, not even with constructor
+
+- You can always create an array of a structure type because structures always have a parameterless constructor
+
+- Arrays are always references, even if they are located inside structures
+
+- Instances of structures require less memory and less overhead than instances of classes, and require much less processing when arrays are involved
+
+- do not allow inheritance
+
+**Classes.-** They are a reference on the stack and stored in the heap. Fields can be initialized to any value. The Base class is `Object` (same as Java)
+
+- the `new` operator, is required to create a new instance. It creates a reference on the stack and allocates space on the heap
+
+- Arrays based on classes are initialized to `null` and must be created with the `new` expression. Only then is memory allocated for each element and the 
+fields are initialized. 
+
+
+`virtual` Keyword used to allow the current method to be overriden
+ 
+`override` Overriding method has to contain the same keywords(ex. public) and parameters. Use this keyword on the overriding method. 
+
+`new` Used for writing the method with a different access(public, private), converting it to virtual, or change return type. Also known as hiding the base member
+
+`base` Used on the child class to be able to access the parent version of a method that has already been overridden 
+
+**Constructors.-** Have the same name as the class and have no return value. 
+
+- Fields can be initialized outside the constructor
+- Paremeterless constructors (also called ―default instance constructor) are not allowed in structures
+- Parametered constructors are possible on both classes and structures
+- For classes, creation of uninitialized arrays is a choice 
+
+> When calling instance methods from constructors, you might be accessing uninitialized fields.
+>   
+> Static methods or fields will initialize previous to any instances, because (for ex.) instances have to be created from the main class 
+
+`constructor initializer` is a method that both overrides and initializes another method at the same time
+
+			public Date(int year) : this(year, 1, 1)
+
+
+`static` must be prefaced with the name of the class
+
+`static readonly` used for fields(variables declared outside of the class), evaluated at runtime  
+
+`const`((constant) implicitly static and evaluated at compile time). Can be a local variable. 
+
+`read-only` can be used on instance fields. It causes that values will only be assigned by using constructors
+
+`private `is the default otherwise `public` has to be specified 
+
+`protected` allows access to same and child classes only
+
+- Both instance and static methods can access other instance and static methods and fields, the thing is for what reason and functionality??. As a general rule for now instance access instance and static, and static access static. 
+- Methods can change fields of classes(reference types) but not fields of structures(value types) 
+- When sent to the method, the copy of the value type is called `bitwise` copy
+- A static field means each object will create its own copy with the same value When used with methods, it becomes more of an access modifier.
+- A static method cannot refer to an instance field in the same class or structure, and cannot call an instance method. They can create an instance object of the class they belong though. 
+
+**Properties.-** A new approach to the traditional setter and getter methods 
+
+		public int Year{ 
+	    	set { 	//exeception handling here
+        			year = value; 		} 
+    		get {  	return year;     } 		} 
+
+		//this.year=year;	//traditional
+		public Date(int year, int month, int day){
+        	Year = year;
+        	Month = month;
+        	...
+
+- instance fields should always be private, and that public access to these private fields should be through public properties that guard against invalid values
+-  public properties always have capitalized names; private fields often have names that begin with lowercase letters, or perhaps underscores
+- Properties are often considered characteristics of an object, whereas methods often perform actions
+
+When a property needs to access an specific member of an array it can be done simply like this. It will NOT return the whole array. 
+			
+		public static string[] MonthNames { 
+	    	get { 
+        		return strMonths; 
+	  
+**Indexer.-** looks a bit like a property but returns an specific object from classes or structures storing collections of items 
+	
+		//returns the property match for an specific string
+		public int this[string str] { 
+    		get { 
+        		switch (str.ToLower()) { 
+		        	case "year": return Year; 
+		        	... 
+		        	default: throw Exception.... 
+
+INHERITANCE
+
+		class ExtendedDate: Date 
+
+- Multiple inheritance is not supported
+- Contains all the non private methods, properties and fields
+- Child classes can use methods from a parent class but not otherwise, unless  the child declares them as `virtual`  
+
+Constructors are not inherited unless a `constructor initializer` is used. Similar to `super` in java
+		
+		//Will call a method from base class with same params
+ 		public ExtendedDate(int year, int month, int day) : 
+                 base(year, month, day) 
+
+A constructor with no explicit [`constructor initializer`]() automatically executes the parameterless constructor of the base class. If `constructor initializers` are used (using either words `base` or `this`) then the parameterless is overrode
+
+> Do C# programmers use more the words base and derived(classes) instead of parent and children???
+
+**Upcasting.-** When a parent is assigned a child, casting is implicit. 
+		myDecimal = myDouble = myFloatN
+
+**Downcasting.-** When a child is assigned a parent, parent casting has to be explicit
+
+			myFloat = (float)myDouble = (Double)myDecimal  //or (float)Decimal???
+
+Casting classes is only allowed within members of the same family
+
+			ExtendedDate exdt = new ExtendedDate(); 
+			Date dt = exdt; // valid
+			exdt == dt;		//returns true			
+
+**Type.-** used to return properties, methods and type of an object
+
+			//used for Object type
+			Type typeObjVariable = anyObj.GetType();
+
+			//used for classes, structs and others 
+			Type myClass= typeof(myClass);
+ 
+**is.-** similar as GetType() but returns true or false only
+
+			//returns if we can apply foreach to class
+			//The IEnumerable interface includes the foreach method			
+			if(obj is IEnumerable){ 
+
+The declared type of an object is known at compile time but the actual type only known at runtime
+
+			ExtendedDate = new ExtendedDate;
+			//declared	 //actual
+			Object obj   = exdt;
+			
+> An array of the parent class Musician can create various child objects, each one using different contstructors or overriding base methods  
+	
+	class Musician{ 
+	   string strName; 
+
+    	public string Name { 
+        	get {return strName;}	
+		}
+ 
+	    public Musician(string strName){ 
+	        this.strName = strName; 	
+		} 
+	}	
+	class Violin: Musician { 
+	    int numBrokenStrings; 
+	    public Violin(string strName, 
+				int numBrokenStrings): base(strName) 
+	    ...
+	}
+	class PayTheMusicians { 
+	    static void Main() { 
+ 				Musician[] musicians =  { 
+	                new Musician("Leonard"),               
+                	new Violin("Sydney, 10) 	};
