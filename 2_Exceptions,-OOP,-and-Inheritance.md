@@ -1,5 +1,5 @@
 
-####EXCEPTIONS, REFERENCES
+#### EXCEPTIONS, REFERENCES
 
 **Exceptions.-** Try, catch, throw and finally is same as Java. Finally always get's executed even if exception is thrown. Finally is useful for when exceptions are handled within methods, one use is to make the finally clause execute clean up code.  
 
@@ -35,7 +35,7 @@ Ex. console will write 55. ref has to be used on method call and declaration.
 	 		*Note int is alias for class System.Int32*/
 			int i = int.Parse(myStr); 
 
-###OOP
+#### OOP
 
 **Stack.-** Quick access. memory space that can be anticipated before runtime. ex.int, double, long (stored ON the stack)
 
@@ -139,7 +139,10 @@ When a property needs to access an specific member of an array it can be done si
 		        	... 
 		        	default: throw Exception.... 
 
-INHERITANCE
+#### INHERITANCE
+
+`base()` Calls/overrides the constructor from the base class
+`this()` Calls/overrides the constructor from the current class
 
 		class ExtendedDate: Date 
 
