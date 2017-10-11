@@ -17,7 +17,7 @@
 		/*Instead of System.Console.W...*/
 		C.WriteLine(...);
 
-LOOPS AND CONDITIONALS
+#### LOOPS AND CONDITIONALS
 
 **Conditional switch.-** can use strings as condition(with quotes). can use go to(instead of break) to execute a condition and jump into another. Also called fall through
 
@@ -38,7 +38,7 @@ LOOPS AND CONDITIONALS
 
 
 
-####PRIMITIVE TYPES AND STRINGS
+#### PRIMITIVE TYPES AND STRINGS
 
 			//int, double are aliases for structures
 			int index = new int(); //assigns default index=0 already

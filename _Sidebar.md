@@ -1,4 +1,5 @@
 [**Log Entries**](https://github.com/MikeBendorf11/C-Sharp-UW/wiki/Home)
 
-[**Learning Notes**](https://github.com/MikeBendorf11/C-Sharp-UW/wiki/Dot-Net-Book-Zero-Notes)
+[**.NET Petzold Notes**](https://github.com/MikeBendorf11/C-Sharp-UW/wiki/Dot-Net-Book-Zero-Notes)
 
+[**UW Notes**](https://github.com/MikeBendorf11/C-Sharp-UW/wiki/class-notes-all)

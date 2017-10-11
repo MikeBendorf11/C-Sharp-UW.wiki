@@ -1,5 +1,5 @@
 
-OPERATORS
+#### OPERATORS
 
 - 0perator overloading is much more common in structures than 
 in classes, because structures deal more with numeric types
@@ -27,7 +27,7 @@ in classes, because structures deal more with numeric types
 
 	class SuperDate: ExtendedDate, IComparable 
 
-EVENTS
+#### EVENTS
 
 	static void Main(){
 		//create instance of handler/delegate then
@@ -51,7 +51,7 @@ EVENTS
 		}
 	}
 
-STREAMS
+#### STREAMS
 
 - The Stream class defines four bool properties named CanRead, CanWrite, CanSeek, and CanTimeout
 - Use the BeginRead, EndRead, BeginWrite, and EndWrite methods to read or write the stream asynchronously
@@ -70,7 +70,7 @@ STREAMS
 
 **StreamReader.-** string filename or Stream, encoding(default encoding), bool detect(will try to detect encoding) and int size
 
-FILES
+#### FILES
 
 - Set the directory for the program
 	Environment.CurrentDirectory = "D:\\"; 

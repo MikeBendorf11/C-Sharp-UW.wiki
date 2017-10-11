@@ -1,4 +1,4 @@
-GENERICS AND CONSTRAINS
+#### GENERICS AND CONSTRAINS
 
 When creating a method instead of the regular type use `<T>` (Same as java) to be able to specify almost any type when calling the method. Almost because the operations that the method perform(ex. subtraction) must already be defined
 
