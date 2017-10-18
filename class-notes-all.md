@@ -1,8 +1,44 @@
+		10/11/2017 6:11:05 PM
+ 
+#### Compiler
+
+- When there are multiple projects in a solution, they will all attempt to compile at the same time. This can be disabled from Solution Properties / Config properties
+
+Add namespace System.Diagnostics then you can call Debug.Writeline(String, input0, input1) to send msgs to the debug output
+	
+		//Not sure what the third param is here for yet
+		Debug.Writeline("Report this {0}", 123, 0)
+		//Prints:
+		//Report this 123
+
+#### Methods vs Fields vs Properties
+
+- object actions can be defined as methods while states can be fields, properties are hybrids of methods and fields
+- Properties can also be called controlled fields
+- The symbol for methods is a cube, for fields is a prism and for properties is a wrench, this can be seen from the object browser
+- Although `private` access modifier is default in c#, it is good practice to specify it specially when working with multiple languages
+
+		public int Odometer{ //property
+			get{ 
+				return MilesDriven; }
+		
+			//property is public but only methods from
+			//current class will be able to use set{}
+			private set {
+						//if value we are asigning is higher: proceed! 
+						if (milesdriven <value){
+							milesdriven = value; 
+
+>auto implemented properties(a property with undefined setter and getter) are hard to test for errors???
+>ctor = constructor abbreviation
 __________
+.
 
-	10/04/2017 10:03:39 AM 
 
-### CMD
+		10/04/2017 10:03:39 AM 
+
+#### CMD
+
 - Vs has it's own cmd for compiling apps. Called "Developer command prompt" can use tab to navigate through directories 
 - When a compiled file is executable means is linked to a compilation of objects. You can also compile into individual objects/files (webapps??)
 
