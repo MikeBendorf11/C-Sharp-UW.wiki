@@ -1,4 +1,58 @@
-		10/11/2017 6:11:05 PM
+
+Attributes.- supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (now underlined in green because of the attribute)
+
+- static properties or methods only access static fields
+
+	//in class car if using a static get for a static sn
+	//then you can say
+	Car.SerialNumber
+	//instead of  
+	Maverick.SerialNumber
+	Pinto.SerialNumber
+	//sn is the same field accross objects
+Assignment notes:
+- it wasn't necessary to have to price fields on purchase price. One only (ex. decimal)
+- for the coin class Move the enum to inside the class brakets   
+
+structure is the opposite of efficiency ???
+It is easier to modify an structured piece of software than a balloon of efficient code 
+
+infinite loop also called pace maker
+
+Sort of like pointers
+out only writes to the value (most used) video from 830 to 900
+ref reads and writes?
+_____
+.
+			
+			10/18/2017 6:15:00 PM 
+
+- A property doesn't need to have a backing field. 
+		public int R { //calculated using private fields x,y }
+
+- Should make no difference to use either but lowercase keyword should be more protable if hypothetically the code is to run on a VM compiler outside of windows(because it doesn't have access to the installed .net???)
+		String y // class inside the .net framework
+		string y // type, keyword within the language
+
+Dry code = don't repeat your self 
+
+#### Enumerations
+			enum color (black, white)
+			
+			//need to use this before the parse to check 
+			//for possibility of converssion
+			if(Enum.isDefined(typeof(Color),input))
+
+			//attempt to obtain an enum value from input
+			color.paint = (color)Enum.Parse(typeof(color),input)
+
+
+decimal money 100.33M; //stands for money, not really but easy to remember
+Console.WriteLine($"{money:C}"); /// C stands for currency format specifier
+_____
+.
+
+			10/11/2017 6:11:05 PM
  
 #### Compiler
 
