@@ -1,3 +1,19 @@
+**Lambda Expressions**
+		// These 2 are equivalent expressions:
+		var queryInKeywords =
+                from number in numbers
+                where number < 9
+                select number;
+
+        var queryInLambda = numbers.Where(number => number < 9);
+
+**Exceptions**
+
+- Have To be caught from more specific (ex. catch(System.Argument){}) into more general (ex. just catch{}//anything)
+- Finally always gets executed. It is the common denominator that get's executed after `try` or any of the `catch` clauses
+- You can catch system exceptions or you can `throw` your own (which are again either based on system exceptions or some exception created by you) 
+_____
+.
 
 Attributes.- supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (now underlined in green because of the attribute)
 
@@ -12,7 +28,7 @@ Attributes.- supplies a message/warning to users of the code, informational stri
 	//sn is the same field accross objects
 Assignment notes:
 - it wasn't necessary to have to price fields on purchase price. One only (ex. decimal)
-- for the coin class Move the enum to inside the class brakets   
+- for the coin class Move the enum to inside the class brackets   
 
 structure is the opposite of efficiency ???
 It is easier to modify an structured piece of software than a balloon of efficient code 
