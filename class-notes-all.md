@@ -12,6 +12,20 @@
 - Have To be caught from more specific (ex. catch(System.Argument){}) into more general (ex. just catch{}//anything)
 - Finally always gets executed. It is the common denominator that get's executed after `try` or any of the `catch` clauses
 - You can catch system exceptions or you can `throw` your own (which are again either based on system exceptions or some exception created by you) 
+- A custom exception class will extend one of the base extension classes. It contains one or more constructors that can add output information 
+
+	//this is my own exception class
+	public class VendBadFlavorException : Exception{
+        public VendBadFlavorException(string msg2)
+            : base(string.Format("MESSAGE1 {0}", msg2)){ }
+    
+	//when calling from another class, create exception object
+	 throw new VendBadFlavorException(string.Format(
+                "{0} MESSAGE2", moreInfoObj ));
+
+	//from a 3rd class, the handle will print 2 msgs concatenated
+	try {... } catch(VendBadFlavorException s) { Print s }
+
 _____
 .
 
