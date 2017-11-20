@@ -1,3 +1,108 @@
+			11/16/2017 10:50:31 AM
+**GUI**
+
+**ListBox**
+
+Items in the list are added through code and can be referenced by indices. An array of objects can be added (`addRange()`) using the avail object's toString method
+
+- MultiColumn.- The whole list in one box, or add scrollbars
+- SelectedIndex or Indices.- single or collection of indices
+- SelectedItem or Items.- single or collection of references
+- SelectionMode MultiExtended.- Extended allows a combination of selections with keyboard and mouse
+
+**ListView**
+
+Has options for icons, checkboxes, file details, in different columns. Small or large images list is contained in the ImageList array  
+
+- Activation.- One or double click
+- View.- switch between, large/small icon/ item details
+- ItemActivate .- Event that uses the SelectedItems or Indices property of any clicked items 
+
+**TabControl**
+Controls are added to TabPages, TabPages are added to TabControls.
+
+TabPage.- Similar to Panels and GroupBoxes
+TabPages.- Apparently one tab control can have several tab pages??
+SelectedTab.- The TabPage, but only 1 can be seen at a time??
+SelectedIndexChanged.- event about which TabPages 
+
+
+page 478.
+_____
+.	
+
+			11/15/2017 6:04:59 PM
+
+#### CLASS 06
+ **Indexer property.-** Allow to get and set object from a class or collection, using array notation. Appear to be mostly used with collections  
+
+				class Program{
+        			static void Main(string[] args){
+            			test tstobj = new test();
+            			tstobj.b = 0;
+            			tstobj[0] = 234;
+            			tstobj[1] = 456;}}
+    			class test{
+        			int i;
+        			public int b;
+			
+        			public int number
+						{set { i = value; }}
+        			public int this[int index]
+						{ set{i = value;} }
+
+**Debugging**
+Step into = next step
+Step over = jump step
+Step out = previous step
+From debug windows:
+- Use Watch to follow a value 
+- Use Immendiate to inject and test values 
+
+**GUI**
+naming controls.- start the name with the control name ex.button so if you type button you will find all your buttons
+The events' `sender` object can be sort of casted to different control events 
+		void myEvent(object sender, EventArgs e){
+			if(sender as Button == anyOfMyControls){ //otherwise b==null
+_____
+.		
+
+			11/10/2017 9:10:46 PM
+#### Class 06 
+**Delegate.-** Type safe function pointer. Enforcing a method signature and behaviour. 
+
+		//Creating your method(button1_Click) that points to EventHandler
+		//this goes under designer.cs
+		this.button1.Click += new System.EventHandler(this.button1_Click);
+		//Define what your delegate will do under Form.cs for ex.
+		 private void button1_Click(object sender, EventArgs e){
+- **Event Handler.-** Can handle events from multiple senders
+- **Controls.-** Visual Objects that send events
+- **Forecolor.-** A property that usually determines the color of the text
+- **Anchoring.-** fixed distance from sides of a container
+- **Docking.-** variable size, fills an specified portion of the container 
+- **Padding.-** Distance from the edges of the container. A control can be a -container ex. button contains text label
+- **Minimum and Maximum Size.-** Control how much the user can manipulate the size of the container
+- **Caption.-** Brief text description
+- **GroupBoxes vs Panels.-** groupboxes have caption but no scrollbars and panels have scrollbars but no caption. 
+Behaviour/SizeMode.- image properties
+
+>Book page:428
+_____
+.
+
+			11/8/2017 6:20:06 PM
+**Class 05**
+
+extension methods.- static methods that access an obj to modify data??  
+shallow(returning a reference) vs deep(returning another object) copy
+while coding fields should be accessed through properties
+
+VS Studio
+- From the project Properties/debug we can specify the command line arguments for a console application. Instead of having to do it from actual cmd
+- Right click on references/add (project explorer) to add a reference to another project and be able to use its code.
+_____
+.
 **Lambda Expressions**
 		// These 2 are equivalent expressions:
 		var queryInKeywords =
@@ -153,3 +258,4 @@ __________
 					mySecondNS { }
 
 This doesn't mean that all classes inside mySecondNS are also inside myFirstNS. The dot in `myfirstNS.mySecondNS` is just a naming convention. Assemblies follow the same naming convention
+
