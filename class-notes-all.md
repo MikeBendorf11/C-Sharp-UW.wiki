@@ -1,3 +1,76 @@
+12/6/2017 6:59:56 PM 
+8 to 30.- sharing info of all open children with main form. My thinking was to add all text to a parent or static to the project file. else?
+Keyword `internal` instead of public, means public only to the project/assembly
+	
+11/30/2017 10:19:22 AM 
+#### REGEX
+
+Appears to be used with string arrays. 
+A string "\\d{3}-\\d{3}-\\d{3}" or @"\d{3}-\d{3}-\d{3}" looks for this format 111-222-333 in a long paragraph string
+@"^\d{3}-\d{3}-\d{3}$" delimits the string a would ignore this for ex. a111-222-333X
+
+- ^ or & delimiters, c# can set it to by file or by line
+- . any char but new line 
+- \w alphanumeric characters
+- \b first or last char in a word
+- \d digits
+- \s space
+- ? one or more times
+- + at least one time
+- * any number of times
+- {} repeat ex.{3,} at least 3 times
+- [] ranges or alternatives ex.[0-9][ab][^xy] is any except
+- () groups
+- \1, \k<MyGroup> use the previous group match. Declare group(?<MyGroup>...)
+- (?#Comments) 
+- x(?=y) (ignore sufix) find xy but don't include y in search results
+- (?<=y)x find match but ignore writing prefix in the results
+
+
+
+_____
+.	
+
+				11/24/2017 7:27:19 PM
+
+>Context.- Give me more information behind this operation or object. 
+>Sort vs OrderBy.- While sort changes the original list, OrderBy returns an IOrderedEnumerable<T> (I think OrderBy is also referred as stable sort) 
+
+**ToolStripMenuItem**
+&& Sets the underline Alt key
+- Creates a divider
+
+>For opening a second form in modal (preventing the origin form to be modified) use `newForm.ShowDialog()` instead of just `newForm.Show()`
+
+**StringBuilder**
+
+Used when many string concatenations are needed. (Is just a couple concatenations are needed might as well use String.Concat, String.Join or +=)
+
+- **Capacity.-** sets the total guaranteed number of characters
+- **Length.-** sets the number of readable chars, the rest of chars will be set to null chars `\0` up to the set capacity of the StringBuilder
+   
+
+_____
+.	
+			11/21/2017 8:47:49 PM 
+
+The `Using ` keyword can be used as a directive (at the beginning of a class), or can also be used as an statement
+
+				using (Font font1 = new Font("Arial", 10.0f)) 
+				{    byte charset = font1.GdiCharSet;	}
+ 
+				//equals
+  				Font font1 = new Font("Arial", 10.0f);
+  				try
+  				{    byte charset = font1.GdiCharSet;  }
+  				finally
+  				{    if (font1 != null)
+      				((IDisposable)font1).Dispose(); } }
+
+>When the lifetime of an IDisposable object is limited to a single method, you should declare and instantiate it in a using statement. 
+_____
+.	
+
 			11/16/2017 10:50:31 AM
 **GUI**
 
