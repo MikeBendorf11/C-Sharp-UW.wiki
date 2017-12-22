@@ -1,3 +1,6 @@
+12/13/2017 7:13:31 PM 
+Minute 705 to 715 something about random numbers heards and tails?
+
 12/6/2017 6:59:56 PM 
 8 to 30.- sharing info of all open children with main form. My thinking was to add all text to a parent or static to the project file. else?
 Keyword `internal` instead of public, means public only to the project/assembly
