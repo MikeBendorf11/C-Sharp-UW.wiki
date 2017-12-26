@@ -25,6 +25,13 @@ Equivalent comparisons.- more equals signs are invalid
 	==, ===  
 	!=, !== 
 
+- Add quotations for creating JSON objects in JS. And obj within an obj is defined by brackets
+	myObj = {
+	    "miles":30,
+	    "cars": [{ "name":"Ford", 
+        		"models":[ "Fiesta", "Focus", "Mustang" ] },
+            	 {...
+
 DOM
 Document object model, means everything is a node
 DOM has Document, Elements, Attributes, Events, Style
