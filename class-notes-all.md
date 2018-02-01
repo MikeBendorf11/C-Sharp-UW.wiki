@@ -1,3 +1,34 @@
+1/31/2018 8:41:01 PM 
+
+840 video
+Use gridcontrol to add the 7 labels into the Transaction Groupbox
+Slide page 38
+
+>When I add a new label, it just moves the current one. Or if I add a textbox, the textbox replaces the label lol
+
+>I got stuck on that at first too--you have to select the main window --> add your groupbox --> with the groupbox selected, add another grid --> resize the grid to fit the textbox --> select inside the groupbox, then add whatever controls you want. I keep having to click outside into the main window grid, then back into the groupbox in between adding different controls. Sorry, still figuring this out myself
+
+
+1/24/2018 6:34:41 PM 
+
+Get sql server from Dreamspark (that we have access to??) or 
+xaml called samel like camell with an s
+
+
+1/10/2018 7:17:19 PM 
+
+Verbatim.- strings with @, what are they used for?
+Regex101.com to test your regex live
+	//Captures
+	Groups[0] = "Bob Smith" // the entire match string
+	Groups[1] = "Bob"
+	Groups[2] = "Smith"
+
+
+
+_____
+.	
+
 12/13/2017 7:13:31 PM 
 Minute 705 to 715 something about random numbers heards and tails?
 
@@ -210,7 +241,7 @@ _____
 _____
 .
 
-Attributes.- supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (now underlined in green because of the attribute)
+Attributes.- supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (underlined in green)
 
 - static properties or methods only access static fields
 
@@ -221,6 +252,7 @@ Attributes.- supplies a message/warning to users of the code, informational stri
 	Maverick.SerialNumber
 	Pinto.SerialNumber
 	//sn is the same field accross objects
+
 Assignment notes:
 - it wasn't necessary to have to price fields on purchase price. One only (ex. decimal)
 - for the coin class Move the enum to inside the class brackets   
@@ -241,7 +273,8 @@ _____
 - A property doesn't need to have a backing field. 
 		public int R { //calculated using private fields x,y }
 
-- Should make no difference to use either but lowercase keyword should be more protable if hypothetically the code is to run on a VM compiler outside of windows(because it doesn't have access to the installed .net???)
+- Keyword with capital `String` makes use of the .NET file system. Otherwise, should make no difference to use either up or lowercase keyword. 
+
 		String y // class inside the .net framework
 		string y // type, keyword within the language
 
@@ -313,7 +346,7 @@ __________
 - Solutions contain projects, each project can have it's own main method.
 - Projects can belong to different solutions 
 - Each Solution has it's own start-up project, and we need to specify which you want to run otherwise defaults to 1st project
-- In VS the object browser shows the list of assemblies which contain namespaces
+- In VS the object browser shows the list of assemblies which also contain namespaces
 
 > retype the curly bracket at the end of a class or namespace to reformat the current section
 > vs runs on default debug mode, could be changed to release
@@ -322,7 +355,7 @@ __________
 #### Environment and Project Structure
  
 -  References are part of the project setup and they point to assemblies at link time. 
--  Assemblies are group of provided classes and methods ex.system, sort of like a library
+-  Assemblies are group of provided classes and methods ex.`system`, sort of like a library
 -  namespace is an association of classes
 
 `Namespaces` are an organization tool and they can be embedded inside other namespaces within the same cs file
