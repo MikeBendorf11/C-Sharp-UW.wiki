@@ -1,18 +1,94 @@
+3/5/2018 9:21:49 AM 
+
+**Delegates**.- Delegates are, conceptually, function templates; that is, they express a contract a function must adhere to in order to be considered of the "type" of the delegate.
+
+They can be used to associate objects and methods at runtime
+
+		delegate void GradeDelegate();
+
+		class Student 
+		{
+			public void A() { Console.WriteLine(name + " got an A"); }
+			public void B() { Console.WriteLine(name + " got a B"); }
+			public void C() { Console.WriteLine(name + " got a C"); }
+			static public GradeDelegate Grade;
+			public string name;
+			public Student(string n) { name = n; }
+		}
+		class TestClass {
+			static void Main()
+			{
+				Student[] stds = new Student[2];
+				stds[0] = new Student("Bob");
+				Student.Grade += stds[0].B;
+				stds[1] = new Student("Mary");
+				Student.Grade += stds[1].A;
+		
+				Student.Grade();
+				//displays both students’ grade functions:“Bob got a B”
+				//“Mary got 
+			}
+		}
+
+____
+
+#### Databases
+
+**Information Schema**.- Tables that contain information about other tables, such as data ranges, types, constrains
+	
+	String connectionString =
+    	"Data Source=(local)\\SQLEXPRESS;Initial Catalog=Checkbook;Integrated Security=True";
+
+	using (SqlConnection conn = new SqlConnection(connectionString))
+		SqlCommand cmd = new SqlCommand("...")
+		try{
+     		conn.Open();
+      		SqlDataReader reader = cmd.ExecuteReader();//(ex. select)
+				//or Scalar(ex. sum), NonQuery(ex. create)
+			while(reader.Read()){... // arrows or
+					reader[index]
+					reader["column"]
+					reader.GetValue(index)
+					reader.GetString(index)
+
+>stored procedure is a set of pre-compiled SQL code stored in a database and executed as a script
+
+____
+
+2/7/2018 8:08:17 PM 
+
+#### Binding
+- Done through properties (turn your fields into properties)
+- Properties from your main class send a string(`event`). If you have a collection list you can pass on the event by extending to  `ObservableCollection<myClass>` instead of just List<myClass>
+
+**Binding source.-** The class whose properties broadcast events, is extended by `INotifyPropertyChanged`
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	public void NotifyChanged(String property) 
+        {
+            if (PropertyChanged != null) //if anybody is listening
+                PropertyChanged.Invoke(this, new PropertyChangedEventArgs(property));
+
+**Bound Control**.- Listens to events. The xaml page and the controls register with the source
+  	
+	//Advantage of second style is that a window will popup so you can select within the project properties
+	Text="{Binding ElementName=Checkbook, Path=SelectedTransaction.Amount, StringFormat=C}""
+ 	Text="{Binding ElementName=Checkbook, Path=SelectedTransaction.AmountString}"
+
+**Interfaces:**
+- All methods are abstract
+- Classes can inherit from a single class, but they can support functionality from multiple interfaces.
+
+____
+![](gui)
 1/31/2018 8:41:01 PM 
 
-840 video
-Use gridcontrol to add the 7 labels into the Transaction Groupbox
-Slide page 38
-
->When I add a new label, it just moves the current one. Or if I add a textbox, the textbox replaces the label lol
-
->I got stuck on that at first too--you have to select the main window --> add your groupbox --> with the groupbox selected, add another grid --> resize the grid to fit the textbox --> select inside the groupbox, then add whatever controls you want. I keep having to click outside into the main window grid, then back into the groupbox in between adding different controls. Sorry, still figuring this out myself
+>If you have several controls for an area, always put them inside a grid control. It's better for moving, aligning and applying styles to controls
 
 
 1/24/2018 6:34:41 PM 
 
-Get sql server from Dreamspark (that we have access to??) or 
-xaml called samel like camell with an s
+>xaml called samel like camell with an s
 
 
 1/10/2018 7:17:19 PM 
@@ -29,12 +105,9 @@ Regex101.com to test your regex live
 _____
 .	
 
-12/13/2017 7:13:31 PM 
-Minute 705 to 715 something about random numbers heards and tails?
 
 12/6/2017 6:59:56 PM 
-8 to 30.- sharing info of all open children with main form. My thinking was to add all text to a parent or static to the project file. else?
-Keyword `internal` instead of public, means public only to the project/assembly
+>Keyword `internal` instead of public, means public only to the project/assembly
 	
 11/30/2017 10:19:22 AM 
 #### REGEX
@@ -105,7 +178,8 @@ The `Using ` keyword can be used as a directive (at the beginning of a class), o
 _____
 .	
 
-			11/16/2017 10:50:31 AM
+11/16/2017 10:50:31 AM
+
 **GUI**
 
 **ListBox**
@@ -138,7 +212,7 @@ page 478.
 _____
 .	
 
-			11/15/2017 6:04:59 PM
+11/15/2017 6:04:59 PM
 
 #### CLASS 06
  **Indexer property.-** Allow to get and set object from a class or collection, using array notation. Appear to be mostly used with collections  
@@ -174,8 +248,10 @@ The events' `sender` object can be sort of casted to different control events
 _____
 .		
 
-			11/10/2017 9:10:46 PM
-#### Class 06 
+11/10/2017 9:10:46 PM
+
+#### Class 06
+ 
 **Delegate.-** Type safe function pointer. Enforcing a method signature and behaviour. 
 
 		//Creating your method(button1_Click) that points to EventHandler
@@ -194,18 +270,16 @@ _____
 - **GroupBoxes vs Panels.-** groupboxes have caption but no scrollbars and panels have scrollbars but no caption. 
 Behaviour/SizeMode.- image properties
 
->Book page:428
 _____
 .
 
-			11/8/2017 6:20:06 PM
-**Class 05**
+11/8/2017 6:20:06 PM
 
-extension methods.- static methods that access an obj to modify data??  
+**extension methods**.- static methods that access an obj to modify data??  
 shallow(returning a reference) vs deep(returning another object) copy
 while coding fields should be accessed through properties
 
-VS Studio
+**VS Studio**
 - From the project Properties/debug we can specify the command line arguments for a console application. Instead of having to do it from actual cmd
 - Right click on references/add (project explorer) to add a reference to another project and be able to use its code.
 _____
@@ -224,7 +298,9 @@ _____
 - Have To be caught from more specific (ex. catch(System.Argument){}) into more general (ex. just catch{}//anything)
 - Finally always gets executed. It is the common denominator that get's executed after `try` or any of the `catch` clauses
 - You can catch system exceptions or you can `throw` your own (which are again either based on system exceptions or some exception created by you) 
-- A custom exception class will extend one of the base extension classes. It contains one or more constructors that can add output information 
+- A custom exception class will extend one of the base extension classes. It contains one or more constructors that can add output information
+> 
+
 
 	//this is my own exception class
 	public class VendBadFlavorException : Exception{
@@ -241,9 +317,10 @@ _____
 _____
 .
 
-Attributes.- supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (underlined in green)
+**Attributes.-** supplies a message/warning to users of the code, informational string lines with parameters. Will show to whoever hovers over the method (underlined in green)
 
 - static properties or methods only access static fields
+>
 
 	//in class car if using a static get for a static sn
 	//then you can say
@@ -253,14 +330,10 @@ Attributes.- supplies a message/warning to users of the code, informational stri
 	Pinto.SerialNumber
 	//sn is the same field accross objects
 
-Assignment notes:
-- it wasn't necessary to have to price fields on purchase price. One only (ex. decimal)
-- for the coin class Move the enum to inside the class brackets   
 
-structure is the opposite of efficiency ???
-It is easier to modify an structured piece of software than a balloon of efficient code 
+>It is easier to modify an structured piece of software than a balloon of efficient code 
 
-infinite loop also called pace maker
+>Infinite loop also called pace maker
 
 Sort of like pointers
 out only writes to the value (most used) video from 830 to 900
@@ -268,7 +341,7 @@ ref reads and writes?
 _____
 .
 			
-			10/18/2017 6:15:00 PM 
+10/18/2017 6:15:00 PM 
 
 - A property doesn't need to have a backing field. 
 		public int R { //calculated using private fields x,y }
@@ -296,7 +369,7 @@ Console.WriteLine($"{money:C}"); /// C stands for currency format specifier
 _____
 .
 
-			10/11/2017 6:11:05 PM
+10/11/2017 6:11:05 PM
  
 #### Compiler
 
@@ -333,7 +406,7 @@ __________
 .
 
 
-		10/04/2017 10:03:39 AM 
+10/04/2017 10:03:39 AM 
 
 #### CMD
 
